@@ -1,4 +1,5 @@
 node_modules/
+*.exe
 test-results/
 playwright-report/
 .vercel/

@@ -4,11 +4,12 @@ A fake incoming call for leaving real conversations. Made for phone browsers.
 
 ## Run it
 
-Needs Node 22 or newer.
+Needs Go 1.27 and Node 22 or newer.
 
 ```sh
 npm ci
 npm start        # http://localhost:4173
+go test ./...
 npm test
 npm run test:e2e # once: npx playwright install chromium
 ```

@@ -31,7 +31,7 @@ export default [
     },
   },
   {
-    files: ["scripts/**", "tests/**", "e2e/**", "*.config.js"],
+    files: ["tests/**", "e2e/**", "*.config.js"],
     languageOptions: { globals: globals.node },
   },
 ];
