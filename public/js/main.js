@@ -1,3 +1,4 @@
+import { createBuzzer } from "./adapters/buzzer.js";
 import { createMotion } from "./adapters/motion.js";
 import { createRinger } from "./adapters/ringer.js";
 import { createSettingsStore } from "./adapters/settings-store.js";
@@ -17,7 +18,7 @@ const motion = createMotion(window, {
 const controller = createController({
   now: () => Date.now(),
   view,
-  devices: [motion, createRinger(window.AudioContext)],
+  devices: [motion, createRinger(window.AudioContext), createBuzzer(navigator)],
 });
 
 const setup = createSetupView(document.querySelector("#setup"), {
