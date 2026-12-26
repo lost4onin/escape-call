@@ -16,6 +16,14 @@ npm run test:e2e # once: npx playwright install chromium
 To run the browser tests on an installed Edge or Chrome instead, set
 `E2E_CHANNEL` to `msedge` or `chrome`.
 
+## What a browser will not do
+
+- Ring while the phone is locked or the page is closed. The screen is kept on
+  while a call is planned, where the browser allows it.
+- Vibrate on an iPhone. No iPhone browser can.
+- Ring over the silent switch or a volume of zero.
+- Feel a shake without permission. iPhones ask once; if refused, use the button.
+
 ## Deploy
 
 Import the repository in Vercel and keep the defaults. `vercel.json` publishes

@@ -13,7 +13,7 @@
         },
         {
           "key": "Permissions-Policy",
-          "value": "accelerometer=(self), gyroscope=(self), camera=(), microphone=(), geolocation=()"
+          "value": "accelerometer=(self), gyroscope=(self), camera=(), microphone=(), geolocation=(), screen-wake-lock=(self)"
         },
         {
           "key": "Strict-Transport-Security",
