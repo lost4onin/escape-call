@@ -66,3 +66,10 @@ func TestDamagedConfigIsRefused(t *testing.T) {
 		}
 	}
 }
+
+func TestTheAPIIsWhereVercelPutsIt(t *testing.T) {
+	response := get(t, "/healthz")
+	if response.StatusCode != http.StatusOK || response.Header.Get("X-Request-Id") == "" {
+		t.Errorf("%d %v", response.StatusCode, response.Header)
+	}
+}

@@ -10,6 +10,8 @@ import (
 	"net/http"
 	"os"
 	"time"
+
+	handler "github.com/lost4onin/escape-call/api"
 )
 
 const address = "localhost:4173"
@@ -28,7 +30,7 @@ func main() {
 	log.Fatal(server.ListenAndServe())
 }
 
-// newSite serves the files in dir with the headers listed in a vercel.json.
+// newSite serves the API and the files in dir, with the headers listed in a vercel.json.
 func newSite(dir string, config []byte) (http.Handler, error) {
 	var vercel struct {
 		Headers []struct {
@@ -52,6 +54,7 @@ func newSite(dir string, config []byte) (http.Handler, error) {
 	}
 
 	mux := http.NewServeMux()
+	mux.HandleFunc("/healthz", handler.Healthz)
 	mux.Handle("/", http.FileServer(http.Dir(dir)))
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		for _, header := range vercel.Headers[0].Headers {
