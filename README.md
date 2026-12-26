@@ -24,7 +24,7 @@ On a phone, "Add to Home Screen" gives it an icon and hides the address bar.
   while a call is planned, where the browser allows it.
 - Vibrate on an iPhone. No iPhone browser can.
 - Ring over the silent switch or a volume of zero.
-- Feel a shake without permission. iPhones ask once; if refused, use the button.
+- Feel a shake without permission. Some browsers ask first; if refused, use the button.
 
 ## Deploy
 

@@ -7,7 +7,8 @@ async function armForShake(page) {
   await page.getByRole("button", { name: "Arm the call" }).click();
 }
 
-test("shaking the phone makes it ring", async ({ page }) => {
+test("shaking the phone makes it ring", async ({ page, context }) => {
+  await context.grantPermissions(["accelerometer", "gyroscope"]);
   await armForShake(page);
   await expect(page.getByText("Three quick shakes")).toBeVisible();
   await page.evaluate(() => {
