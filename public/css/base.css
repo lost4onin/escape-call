@@ -39,3 +39,20 @@ main {
   outline: var(--rule) solid var(--ink);
   outline-offset: 3px;
 }
+
+[hidden] {
+  display: none !important;
+}
+
+h1:focus {
+  outline: none;
+}
+
+button {
+  border: 0;
+  border-radius: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}

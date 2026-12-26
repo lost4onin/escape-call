@@ -1,18 +1,28 @@
 import { parseCaller, parseSettings } from "../core/settings.js";
 
-/** The form on the plate. Calls `onChange` with settings each time they are fit to keep. */
-export function createSetupView(form, { onChange }) {
+/**
+ * The form on the plate. Calls `onChange` with settings each time they are fit
+ * to keep, and `onArm` with them when the button is pressed.
+ */
+export function createSetupView(form, { onChange, onArm }) {
   const { caller, delay } = form.elements;
 
-  const read = () =>
-    parseSettings({ caller: caller.value, delaySeconds: Number(form.elements.delay.value) });
+  const read = () => parseSettings({ caller: caller.value, delaySeconds: Number(delay.value) });
+
+  function check() {
+    const refused = parseCaller(caller.value) === null;
+    caller.setCustomValidity(refused ? "Give a name of up to 40 ordinary characters." : "");
+    return !refused;
+  }
 
   form.addEventListener("input", () => {
-    const refused = caller.value.trim() !== "" && parseCaller(caller.value) === null;
-    caller.setCustomValidity(refused ? "Use up to 40 ordinary characters." : "");
-    if (!refused) onChange(read());
+    if (check()) onChange(read());
   });
-  form.addEventListener("submit", (event) => event.preventDefault());
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (check()) onArm(read());
+    else form.reportValidity();
+  });
 
   return {
     fill(settings) {

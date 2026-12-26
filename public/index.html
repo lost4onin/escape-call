@@ -8,14 +8,15 @@
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="/css/base.css" />
     <link rel="stylesheet" href="/css/setup.css" />
+    <link rel="stylesheet" href="/css/call.css" />
     <script type="module" src="/js/main.js"></script>
   </head>
   <body>
     <main>
-      <form id="setup" class="plate" autocomplete="off">
+      <form id="setup" class="plate" data-phase="idle" autocomplete="off" novalidate>
         <header>
           <img src="/icon.svg" alt="" width="72" height="72" />
-          <h1>Escape call</h1>
+          <h1 tabindex="-1">Escape call</h1>
         </header>
         <p>In case of conversation, arrange a call.</p>
 
@@ -35,7 +36,31 @@
             <label><input type="radio" name="delay" value="600" /><span>10 min</span></label>
           </div>
         </fieldset>
+
+        <button class="arm" type="submit">Arm the call</button>
       </form>
+
+      <section class="plate waiting" data-phase="armed" hidden>
+        <h1 tabindex="-1">Hold on. <span data-caller></span> will call.</h1>
+        <p id="countdown" class="countdown" role="timer"></p>
+        <p>
+          Keep this page open. A locked or switched-off screen delays the call until you wake it.
+        </p>
+        <button class="cancel" type="button" data-action="cancel">Cancel</button>
+      </section>
+
+      <section class="call" data-phase="ringing" hidden>
+        <div class="who">
+          <h1 tabindex="-1" data-caller></h1>
+          <p>Incoming call</p>
+        </div>
+        <div class="answers">
+          <button class="answer no" type="button" data-action="decline">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg>
+            <span>Decline</span>
+          </button>
+        </div>
+      </section>
     </main>
   </body>
 </html>

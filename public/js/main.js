@@ -1,6 +1,19 @@
 import { createSettingsStore } from "./adapters/settings-store.js";
+import { createController } from "./controller.js";
+import { createCallView } from "./views/call-view.js";
 import { createSetupView } from "./views/setup-view.js";
 
 const store = createSettingsStore(() => window.localStorage);
-const setup = createSetupView(document.querySelector("#setup"), { onChange: store.save });
+
+const view = createCallView(document.querySelector("main"), {
+  onAction: (type) => controller.dispatch({ type }),
+});
+const controller = createController({ now: () => Date.now(), view });
+
+const setup = createSetupView(document.querySelector("#setup"), {
+  onChange: store.save,
+  onArm: (settings) => controller.dispatch({ type: "arm", ...settings }),
+});
 setup.fill(store.load());
+
+setInterval(controller.tick, 250);

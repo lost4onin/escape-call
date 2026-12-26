@@ -111,3 +111,43 @@
   outline: var(--rule) solid var(--exit);
   outline-offset: 3px;
 }
+
+.arm,
+.cancel {
+  min-height: 4.5rem;
+  margin-top: auto;
+  font-size: 1.75rem;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+}
+
+.arm {
+  background: var(--exit);
+  color: var(--enamel);
+}
+
+.cancel {
+  border: var(--rule) solid var(--ink);
+  background: transparent;
+}
+
+.waiting {
+  padding-top: 2rem;
+  overflow-wrap: anywhere;
+}
+
+.waiting h1 {
+  font-size: 2.25rem;
+  line-height: 1;
+}
+
+.countdown {
+  padding: 1rem 0 0.25rem;
+  border-block: var(--rule) solid var(--ink);
+  color: var(--exit);
+  font-size: 7rem;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}

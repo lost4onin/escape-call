@@ -1,0 +1,68 @@
+/* The call itself: the lights go out, two round buttons, nothing to read. */
+:root:has([data-phase="ringing"]:not([hidden])) {
+  background: var(--night);
+}
+
+:root {
+  --night: #0b1512;
+  --chalk: #f1f5ef;
+  --stop: #cf2a1d;
+}
+
+.call {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 100dvh;
+  padding: 3.5rem 2rem calc(3rem + env(safe-area-inset-bottom));
+  color: var(--chalk);
+}
+
+.who {
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.who h1 {
+  font-size: 2.75rem;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.who p {
+  margin-top: 0.5rem;
+  font-size: 1.25rem;
+}
+
+.answers {
+  display: flex;
+  justify-content: space-evenly;
+}
+
+.answer {
+  display: grid;
+  justify-items: center;
+  gap: 0.625rem;
+  background: none;
+  font-weight: 700;
+}
+
+.answer svg {
+  width: 5.5rem;
+  height: 5.5rem;
+  padding: 1.5rem;
+  border-radius: 50%;
+  background: var(--fill);
+  fill: none;
+  stroke: #fff;
+  stroke-width: 3;
+}
+
+.answer:focus-visible {
+  outline-color: var(--chalk);
+}
+
+.no {
+  --fill: var(--stop);
+}
