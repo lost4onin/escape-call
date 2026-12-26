@@ -1,4 +1,5 @@
 import { createMotion } from "./adapters/motion.js";
+import { createRinger } from "./adapters/ringer.js";
 import { createSettingsStore } from "./adapters/settings-store.js";
 import { createController } from "./controller.js";
 import { createCallView } from "./views/call-view.js";
@@ -13,7 +14,11 @@ const motion = createMotion(window, {
   onShake: () => controller.dispatch({ type: "ring" }),
   onUnavailable: view.admitNoMotion,
 });
-const controller = createController({ now: () => Date.now(), view, devices: [motion] });
+const controller = createController({
+  now: () => Date.now(),
+  view,
+  devices: [motion, createRinger(window.AudioContext)],
+});
 
 const setup = createSetupView(document.querySelector("#setup"), {
   onChange: store.save,
