@@ -4,6 +4,7 @@ import { IDLE, transition } from "../public/js/core/call.js";
 
 const armed = transition(IDLE, { type: "arm", caller: "Mum", trigger: 30, at: 1_000 });
 const ringing = { phase: "ringing", caller: "Mum" };
+const connected = { phase: "connected", caller: "Mum", since: 40_000 };
 
 test("an armed call rings when its time comes, not before", () => {
   assert.deepEqual(armed, { phase: "armed", caller: "Mum", ringsAt: 31_000 });
@@ -22,7 +23,12 @@ test("a call waiting for a shake ignores the clock and rings when told", () => {
   assert.deepEqual(transition(waiting, { type: "ring" }), ringing);
 });
 
-test("cancelling and declining both end it", () => {
+test("an accepted call remembers when it started", () => {
+  assert.deepEqual(transition(ringing, { type: "accept", at: 40_000 }), connected);
+});
+
+test("cancelling, declining and hanging up all end it", () => {
+  assert.equal(transition(connected, { type: "hangUp" }), IDLE);
   assert.equal(transition(armed, { type: "cancel" }), IDLE);
   assert.equal(transition(ringing, { type: "decline" }), IDLE);
 });
@@ -36,6 +42,8 @@ test("events that make no sense change nothing", () => {
     [armed, "decline"],
     [ringing, "cancel"],
     [ringing, "arm"],
+    [connected, "decline"],
+    [connected, "ring"],
   ]) {
     assert.equal(transition(call, { type, at: 0 }), call, `${call.phase} + ${type}`);
   }

@@ -1,4 +1,5 @@
-import { clockFace, secondsUntil } from "../core/clock-face.js";
+import { clockFace, secondsSince, secondsUntil } from "../core/clock-face.js";
+import { initials } from "../core/initials.js";
 
 /** Shows the screen for the call's phase and reports the buttons pressed on it. */
 export function createCallView(root, { onAction }) {
@@ -8,6 +9,8 @@ export function createCallView(root, { onAction }) {
   const onShake = root.querySelector("#on-shake");
   const shakeHint = root.querySelector("#shake-hint");
   const callers = root.querySelectorAll("[data-caller]");
+  const portraits = root.querySelectorAll("[data-portrait]");
+  const duration = root.querySelector("#duration");
   let phase = "idle";
 
   root.addEventListener("click", (event) => {
@@ -27,6 +30,10 @@ export function createCallView(root, { onAction }) {
   return {
     show(call, at) {
       for (const slot of callers) slot.textContent = call.caller ?? "";
+      for (const slot of portraits) slot.textContent = initials(call.caller ?? "");
+      if (call.phase === "connected") {
+        duration.textContent = clockFace(secondsSince(call.since, at));
+      }
       if (call.phase === "armed") {
         onTimer.hidden = call.ringsAt === null;
         onShake.hidden = !onTimer.hidden;

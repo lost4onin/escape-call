@@ -1,6 +1,6 @@
 /**
  * The life of one call:
- *   idle -> armed -> ringing -> idle
+ *   idle -> armed -> ringing -> connected -> idle
  * An armed call whose `ringsAt` is null waits for a shake instead of the clock.
  * An event that makes no sense in the current phase leaves the call untouched.
  */
@@ -22,7 +22,11 @@ const transitions = {
     cancel: () => IDLE,
   },
   ringing: {
+    accept: ({ caller }, { at }) => ({ phase: "connected", caller, since: at }),
     decline: () => IDLE,
+  },
+  connected: {
+    hangUp: () => IDLE,
   },
 };
 

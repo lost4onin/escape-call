@@ -1,5 +1,5 @@
 /* The call itself: the lights go out, two round buttons, nothing to read. */
-:root:has([data-phase="ringing"]:not([hidden])) {
+:root:has(.call:not([hidden])) {
   background: var(--night);
 }
 
@@ -7,6 +7,7 @@
   --night: #0b1512;
   --chalk: #f1f5ef;
   --stop: #cf2a1d;
+  --go: #0b8a4b;
 }
 
 .call {
@@ -24,15 +25,20 @@
 }
 
 .who h1 {
+  display: -webkit-box;
+  overflow: hidden;
   font-size: 2.75rem;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
   font-weight: 800;
   line-height: 1.05;
   letter-spacing: -0.02em;
 }
 
 .who p {
-  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
   font-size: 1.25rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .answers {
@@ -65,4 +71,58 @@
 
 .no {
   --fill: var(--stop);
+}
+
+.yes {
+  --fill: var(--go);
+}
+
+.portrait {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 9rem;
+  height: 9rem;
+  margin: 0 auto;
+  border-radius: 50%;
+  background: var(--chalk);
+  color: var(--night);
+  font-size: 3.75rem;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+}
+
+/* Two hard rings leaving the caller, one after the other. */
+.pulsing::before,
+.pulsing::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 5px solid var(--chalk);
+  border-radius: 50%;
+  animation: leave 1.8s linear infinite;
+}
+
+.pulsing::after {
+  animation-delay: 0.45s;
+}
+
+@keyframes leave {
+  60%,
+  100% {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulsing::before,
+  .pulsing::after {
+    animation: none;
+    inset: -0.75rem;
+  }
+
+  .pulsing::after {
+    inset: -1.5rem;
+  }
 }
