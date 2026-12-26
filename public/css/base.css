@@ -35,13 +35,6 @@ main {
   margin: 0 auto;
 }
 
-h1 {
-  font-size: 3.25rem;
-  font-weight: 900;
-  line-height: 0.92;
-  letter-spacing: -0.03em;
-}
-
 :focus-visible {
   outline: var(--rule) solid var(--ink);
   outline-offset: 3px;

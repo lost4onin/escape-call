@@ -4,7 +4,7 @@
 - [ ] S0 baseline, Go half: config loader, `go vet`, staticcheck and `govulncheck` in CI
 - [ ] S1 Go module and small API, with the middleware chain and `/healthz`
 - [ ] S2 caller presets endpoint (name, label, ringtone)
-- [ ] S3 setup screen: caller and delay
+- [x] S3 setup screen: caller and delay
 - [ ] S4 timer trigger with countdown and cancel
 - [ ] S5 shake trigger with a fallback button
 - [ ] S6 call screen: ringing, vibration, audio, accept timer
@@ -14,4 +14,4 @@
 
 ## Next up
 
-S3. The Go slices (S1, S2) wait for a machine with Go on it.
+S4. The Go slices (S1, S2) wait for a machine with Go on it.

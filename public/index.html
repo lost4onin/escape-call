@@ -7,11 +7,35 @@
     <title>Escape call</title>
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="/css/base.css" />
+    <link rel="stylesheet" href="/css/setup.css" />
+    <script type="module" src="/js/main.js"></script>
   </head>
   <body>
     <main>
-      <h1>Escape call</h1>
-      <p>A fake incoming call for leaving real conversations.</p>
+      <form id="setup" class="plate" autocomplete="off">
+        <header>
+          <img src="/icon.svg" alt="" width="72" height="72" />
+          <h1>Escape call</h1>
+        </header>
+        <p>In case of conversation, arrange a call.</p>
+
+        <section class="step">
+          <h2><label for="caller">Who is calling</label></h2>
+          <input id="caller" name="caller" type="text" maxlength="40" required placeholder="Mum" />
+          <p class="note">The name stays on this phone.</p>
+        </section>
+
+        <fieldset class="step">
+          <legend>When it rings</legend>
+          <div class="keys">
+            <label><input type="radio" name="delay" value="10" /><span>10 s</span></label>
+            <label><input type="radio" name="delay" value="30" checked /><span>30 s</span></label>
+            <label><input type="radio" name="delay" value="60" /><span>1 min</span></label>
+            <label><input type="radio" name="delay" value="300" /><span>5 min</span></label>
+            <label><input type="radio" name="delay" value="600" /><span>10 min</span></label>
+          </div>
+        </fieldset>
+      </form>
     </main>
   </body>
 </html>
