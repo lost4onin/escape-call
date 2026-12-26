@@ -10,5 +10,9 @@ test("the page fits a small phone and breaks no policy", async ({ page }) => {
     () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
   );
   expect(overflow).toBe(0);
+  const manifest = await page.request.get(
+    await page.locator('link[rel="manifest"]').getAttribute("href"),
+  );
+  expect(manifest.headers()["content-type"]).toBe("application/manifest+json");
   expect(complaints).toEqual([]);
 });

@@ -8,10 +8,10 @@
 - [x] S4 timer trigger with countdown and cancel
 - [x] S5 shake trigger with a fallback button
 - [x] S6 call screen: ringing, vibration, audio, accept timer
-- [ ] S7 manifest for the home screen
+- [x] S7 manifest for the home screen
 - [ ] S8 README and deploy notes
 - [ ] SZ final review and fixes
 
 ## Next up
 
-S7. The Go slices (S1, S2) wait for a machine with Go on it.
+S1 and S2, then the Go half of S0. They wait for a machine with Go on it.

@@ -16,6 +16,8 @@ npm run test:e2e # once: npx playwright install chromium
 To run the browser tests on an installed Edge or Chrome instead, set
 `E2E_CHANNEL` to `msedge` or `chrome`.
 
+On a phone, "Add to Home Screen" gives it an icon and hides the address bar.
+
 ## What a browser will not do
 
 - Ring while the phone is locked or the page is closed. The screen is kept on

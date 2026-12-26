@@ -1,8 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <path fill="#00693a" d="M0 0h512v512H0z" />
-  <path fill="#f4f1e4" d="M256 96h152v320H256v-40h112V136H256z" />
-  <path
-    fill="#f4f1e4"
-    d="M104 176h72v72h-24a104 104 0 0 0 0 16h24v72h-72a150 150 0 0 1 0-160zM200 236h72v-40l68 60-68 60v-40h-72z"
-  />
+  <g fill="#f4f1e4" transform="translate(31 31) scale(0.88)">
+    <path d="M256 96h152v320H256v-40h112V136H256z" />
+    <path
+      d="M104 176h72v72h-24a104 104 0 0 0 0 16h24v72h-72a150 150 0 0 1 0-160zM200 236h72v-40l68 60-68 60v-40h-72z"
+    />
+  </g>
 </svg>
