@@ -1,7 +1,8 @@
-export const DELAYS = [10, 30, 60, 300, 600];
+/** What makes the phone ring: seconds to wait, or a shake. */
+export const TRIGGERS = [10, 30, 60, 300, 600, "shake"];
 export const NAME_LIMIT = 40;
 
-const DEFAULTS = { caller: "", delaySeconds: 30 };
+const DEFAULTS = { caller: "", trigger: 30 };
 
 /** The caller's name as it will be shown, or null when it cannot be. */
 export function parseCaller(text) {
@@ -14,9 +15,9 @@ export function parseCaller(text) {
 
 /** Settings from storage, where anything may have happened to them. */
 export function parseSettings(stored) {
-  const { caller, delaySeconds } = stored ?? {};
+  const { caller, trigger } = stored ?? {};
   return {
     caller: parseCaller(caller) ?? DEFAULTS.caller,
-    delaySeconds: DELAYS.includes(delaySeconds) ? delaySeconds : DEFAULTS.delaySeconds,
+    trigger: TRIGGERS.includes(trigger) ? trigger : DEFAULTS.trigger,
   };
 }

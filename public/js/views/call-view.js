@@ -4,6 +4,9 @@ import { clockFace, secondsUntil } from "../core/clock-face.js";
 export function createCallView(root, { onAction }) {
   const screens = [...root.querySelectorAll("[data-phase]")];
   const countdown = root.querySelector("#countdown");
+  const onTimer = root.querySelector("#on-timer");
+  const onShake = root.querySelector("#on-shake");
+  const shakeHint = root.querySelector("#shake-hint");
   const callers = root.querySelectorAll("[data-caller]");
   let phase = "idle";
 
@@ -14,6 +17,7 @@ export function createCallView(root, { onAction }) {
 
   function enter(next) {
     phase = next;
+    if (phase === "armed") shakeHint.textContent = "Three quick shakes, or the button.";
     for (const screen of screens) screen.hidden = screen.dataset.phase !== phase;
     const heading = screens.find((screen) => !screen.hidden).querySelector("h1");
     heading.focus({ preventScroll: true });
@@ -24,9 +28,14 @@ export function createCallView(root, { onAction }) {
     show(call, at) {
       for (const slot of callers) slot.textContent = call.caller ?? "";
       if (call.phase === "armed") {
-        countdown.textContent = clockFace(secondsUntil(call.ringsAt, at));
+        onTimer.hidden = call.ringsAt === null;
+        onShake.hidden = !onTimer.hidden;
+        if (!onTimer.hidden) countdown.textContent = clockFace(secondsUntil(call.ringsAt, at));
       }
       if (call.phase !== phase) enter(call.phase);
+    },
+    admitNoMotion() {
+      shakeHint.textContent = "This browser will not say when it is shaken. Use the button.";
     },
   };
 }

@@ -13,16 +13,16 @@ function memoryStorage() {
 test("settings come back as they were saved", () => {
   const storage = memoryStorage();
   const store = createSettingsStore(() => storage);
-  store.save({ caller: "Mum", delaySeconds: 300 });
-  assert.deepEqual(store.load(), { caller: "Mum", delaySeconds: 300 });
+  store.save({ caller: "Mum", trigger: 300 });
+  assert.deepEqual(store.load(), { caller: "Mum", trigger: 300 });
 });
 
 test("blocked or damaged storage gives the defaults", () => {
-  const defaults = { caller: "", delaySeconds: 30 };
+  const defaults = { caller: "", trigger: 30 };
   const blocked = createSettingsStore(() => {
     throw new Error("SecurityError");
   });
-  blocked.save({ caller: "Mum", delaySeconds: 300 });
+  blocked.save({ caller: "Mum", trigger: 300 });
   assert.deepEqual(blocked.load(), defaults);
   assert.deepEqual(createSettingsStore(() => ({ getItem: () => "{oops" })).load(), defaults);
 });

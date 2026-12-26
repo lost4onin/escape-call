@@ -151,3 +151,19 @@
   line-height: 1;
   letter-spacing: -0.05em;
 }
+
+.keys .wide {
+  flex-basis: 100%;
+}
+
+.hint {
+  padding: 1rem 0;
+  border-top: var(--rule) solid var(--ink);
+  font-size: 1.375rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+#on-shake .arm {
+  width: 100%;
+}

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { IDLE, transition } from "../public/js/core/call.js";
 
-const armed = transition(IDLE, { type: "arm", caller: "Mum", delaySeconds: 30, at: 1_000 });
+const armed = transition(IDLE, { type: "arm", caller: "Mum", trigger: 30, at: 1_000 });
 const ringing = { phase: "ringing", caller: "Mum" };
 
 test("an armed call rings when its time comes, not before", () => {
@@ -15,6 +15,13 @@ test("a phone that slept through the moment rings when it wakes", () => {
   assert.deepEqual(transition(armed, { type: "tick", at: 900_000 }), ringing);
 });
 
+test("a call waiting for a shake ignores the clock and rings when told", () => {
+  const waiting = transition(IDLE, { type: "arm", caller: "Mum", trigger: "shake", at: 1_000 });
+  assert.deepEqual(waiting, { phase: "armed", caller: "Mum", ringsAt: null });
+  assert.equal(transition(waiting, { type: "tick", at: 900_000 }), waiting);
+  assert.deepEqual(transition(waiting, { type: "ring" }), ringing);
+});
+
 test("cancelling and declining both end it", () => {
   assert.equal(transition(armed, { type: "cancel" }), IDLE);
   assert.equal(transition(ringing, { type: "decline" }), IDLE);
@@ -24,6 +31,7 @@ test("events that make no sense change nothing", () => {
   for (const [call, type] of [
     [IDLE, "tick"],
     [IDLE, "decline"],
+    [IDLE, "ring"],
     [armed, "arm"],
     [armed, "decline"],
     [ringing, "cancel"],

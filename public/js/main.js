@@ -1,3 +1,4 @@
+import { createMotion } from "./adapters/motion.js";
 import { createSettingsStore } from "./adapters/settings-store.js";
 import { createController } from "./controller.js";
 import { createCallView } from "./views/call-view.js";
@@ -8,7 +9,11 @@ const store = createSettingsStore(() => window.localStorage);
 const view = createCallView(document.querySelector("main"), {
   onAction: (type) => controller.dispatch({ type }),
 });
-const controller = createController({ now: () => Date.now(), view });
+const motion = createMotion(window, {
+  onShake: () => controller.dispatch({ type: "ring" }),
+  onUnavailable: view.admitNoMotion,
+});
+const controller = createController({ now: () => Date.now(), view, devices: [motion] });
 
 const setup = createSetupView(document.querySelector("#setup"), {
   onChange: store.save,

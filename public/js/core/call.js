@@ -1,20 +1,24 @@
 /**
  * The life of one call:
  *   idle -> armed -> ringing -> idle
+ * An armed call whose `ringsAt` is null waits for a shake instead of the clock.
  * An event that makes no sense in the current phase leaves the call untouched.
  */
 export const IDLE = Object.freeze({ phase: "idle" });
 
+const ring = ({ caller }) => ({ phase: "ringing", caller });
+
 const transitions = {
   idle: {
-    arm: (_, { caller, delaySeconds, at }) => ({
+    arm: (_, { caller, trigger, at }) => ({
       phase: "armed",
       caller,
-      ringsAt: at + delaySeconds * 1000,
+      ringsAt: trigger === "shake" ? null : at + trigger * 1000,
     }),
   },
   armed: {
-    tick: (call, { at }) => (at >= call.ringsAt ? { phase: "ringing", caller: call.caller } : call),
+    tick: (call, { at }) => (call.ringsAt !== null && at >= call.ringsAt ? ring(call) : call),
+    ring,
     cancel: () => IDLE,
   },
   ringing: {

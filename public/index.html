@@ -29,11 +29,16 @@
         <fieldset class="step">
           <legend>When it rings</legend>
           <div class="keys">
-            <label><input type="radio" name="delay" value="10" /><span>10 s</span></label>
-            <label><input type="radio" name="delay" value="30" checked /><span>30 s</span></label>
-            <label><input type="radio" name="delay" value="60" /><span>1 min</span></label>
-            <label><input type="radio" name="delay" value="300" /><span>5 min</span></label>
-            <label><input type="radio" name="delay" value="600" /><span>10 min</span></label>
+            <label><input type="radio" name="trigger" value="10" /><span>10 s</span></label>
+            <label><input type="radio" name="trigger" value="30" checked /><span>30 s</span></label>
+            <label><input type="radio" name="trigger" value="60" /><span>1 min</span></label>
+            <label><input type="radio" name="trigger" value="300" /><span>5 min</span></label>
+            <label><input type="radio" name="trigger" value="600" /><span>10 min</span></label>
+            <label class="wide"
+              ><input type="radio" name="trigger" value="shake" /><span
+                >When I shake the phone</span
+              ></label
+            >
           </div>
         </fieldset>
 
@@ -42,10 +47,14 @@
 
       <section class="plate waiting" data-phase="armed" hidden>
         <h1 tabindex="-1">Hold on. <span data-caller></span> will call.</h1>
-        <p id="countdown" class="countdown" role="timer"></p>
-        <p>
-          Keep this page open. A locked or switched-off screen delays the call until you wake it.
-        </p>
+        <div id="on-timer">
+          <p id="countdown" class="countdown" role="timer"></p>
+        </div>
+        <div id="on-shake">
+          <p id="shake-hint" class="hint" role="status"></p>
+          <button class="arm" type="button" data-action="ring">Ring now</button>
+        </div>
+        <p>Keep this page open and the screen on: a sleeping phone does not ring.</p>
         <button class="cancel" type="button" data-action="cancel">Cancel</button>
       </section>
 
