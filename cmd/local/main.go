@@ -55,6 +55,7 @@ func newSite(dir string, config []byte) (http.Handler, error) {
 
 	mux := http.NewServeMux()
 	mux.HandleFunc("/healthz", handler.Healthz)
+	mux.HandleFunc("/api/presets", handler.Presets)
 	mux.Handle("/", http.FileServer(http.Dir(dir)))
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		for _, header := range vercel.Headers[0].Headers {

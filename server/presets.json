@@ -1,0 +1,7 @@
+[
+  { "label": "Mum", "name": "Mum", "ringtone": "bell" },
+  { "label": "The boss", "name": "Work", "ringtone": "pager" },
+  { "label": "The dentist", "name": "Dental clinic", "ringtone": "chime" },
+  { "label": "The neighbour", "name": "Neighbour (your car)", "ringtone": "bell" },
+  { "label": "Nobody", "name": "Unknown number", "ringtone": "pager" }
+]

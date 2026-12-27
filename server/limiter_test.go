@@ -55,7 +55,7 @@ func TestTheMapStaysBounded(t *testing.T) {
 }
 
 func TestTooManyRequestsAreTurnedAway(t *testing.T) {
-	handler := New(Config{RateLimitPerMinute: 1}, quiet(), time.Now).Healthz
+	handler := New(Config{RateLimitPerMinute: 1}, nil, quiet(), time.Now).Healthz
 	ask(handler, http.MethodGet)
 	response := ask(handler, http.MethodGet)
 	if response.Code != http.StatusTooManyRequests || failureOf(t, response).Error.Kind != KindRateLimited {
