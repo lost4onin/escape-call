@@ -25,7 +25,8 @@ function fakeAudio(log, resume = async () => {}) {
   };
 }
 
-const live = (ringer, ...phases) => phases.forEach((phase) => ringer.enter({ phase }));
+const live = (ringer, ...phases) =>
+  phases.forEach((phase) => ringer.enter({ phase, ringtone: "bell" }));
 
 test("sound is opened once, when armed, and loops only while ringing", () => {
   const log = [];

@@ -5,12 +5,13 @@ import { parseCaller, parseSettings } from "../core/settings.js";
  * to keep, and `onArm` with them when the button is pressed.
  */
 export function createSetupView(form, { onChange, onArm }) {
-  const { caller, trigger } = form.elements;
+  const { caller, trigger, ringtone } = form.elements;
 
   const read = () =>
     parseSettings({
       caller: caller.value,
       trigger: trigger.value === "shake" ? "shake" : Number(trigger.value),
+      ringtone: ringtone.value,
     });
 
   function check() {
@@ -32,6 +33,7 @@ export function createSetupView(form, { onChange, onArm }) {
     fill(settings) {
       caller.value = settings.caller;
       trigger.value = String(settings.trigger);
+      ringtone.value = settings.ringtone;
     },
   };
 }

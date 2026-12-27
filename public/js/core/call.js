@@ -6,13 +6,14 @@
  */
 export const IDLE = Object.freeze({ phase: "idle" });
 
-const ring = ({ caller }) => ({ phase: "ringing", caller });
+const ring = ({ caller, ringtone }) => ({ phase: "ringing", caller, ringtone });
 
 const transitions = {
   idle: {
-    arm: (_, { caller, trigger, at }) => ({
+    arm: (_, { caller, trigger, ringtone, at }) => ({
       phase: "armed",
       caller,
+      ringtone,
       ringsAt: trigger === "shake" ? null : at + trigger * 1000,
     }),
   },

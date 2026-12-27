@@ -21,21 +21,23 @@ test("a name nobody could be called by is refused", () => {
 });
 
 test("stored settings survive, damaged ones fall back one by one", () => {
-  const defaults = { caller: "", trigger: 30 };
+  const defaults = { caller: "", trigger: 30, ringtone: "bell" };
+  const kept = { caller: "Mum", trigger: "shake", ringtone: "pager" };
   for (const [stored, expected] of [
+    [kept, kept],
     [
-      { caller: "Mum", trigger: 60 },
-      { caller: "Mum", trigger: 60 },
+      { ...kept, trigger: 61 },
+      { ...kept, trigger: 30 },
     ],
     [
-      { caller: "Mum", trigger: 61 },
-      { caller: "Mum", trigger: 30 },
+      { ...kept, ringtone: "polka" },
+      { ...kept, ringtone: "bell" },
+    ],
+    [
+      { caller: "Mum", trigger: 60 },
+      { caller: "Mum", trigger: 60, ringtone: "bell" },
     ],
     [{ caller: 4, trigger: "60" }, defaults],
-    [
-      { caller: "Mum", trigger: "shake" },
-      { caller: "Mum", trigger: "shake" },
-    ],
     [null, defaults],
     ["junk", defaults],
   ]) {
