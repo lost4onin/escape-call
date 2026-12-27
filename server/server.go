@@ -14,13 +14,23 @@ type Server struct {
 }
 
 // Default is the server as it runs in production.
-var Default = New(slog.New(slog.NewJSONHandler(os.Stdout, nil)), time.Now)
+var Default = mustLoad()
+
+func mustLoad() Server {
+	config, err := LoadConfig(os.Getenv)
+	if err != nil {
+		panic(err)
+	}
+	return New(config, slog.New(slog.NewJSONHandler(os.Stdout, nil)), time.Now)
+}
 
 // New wires every endpoint to what it needs.
-func New(logger *slog.Logger, now func() time.Time) Server {
+func New(config Config, logger *slog.Logger, now func() time.Time) Server {
+	limit := newLimiter(config.RateLimitPerMinute, now)
 	wrap := func(handler http.HandlerFunc) http.Handler {
 		return chain(handler,
-			withRequestID, withLog(logger, now), withSecurityHeaders, withRecover(logger), withTimeout, onlyGet)
+			withRequestID, withLog(logger, now), withSecurityHeaders, withRecover(logger),
+			withRateLimit(limit), withTimeout, onlyGet)
 	}
 	return Server{
 		Healthz: wrap(healthz),

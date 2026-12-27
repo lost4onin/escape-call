@@ -26,10 +26,12 @@ func failureOf(t *testing.T, recorder *httptest.ResponseRecorder) errorBody {
 	return body
 }
 
+var roomy = Config{RateLimitPerMinute: 60}
+
 func quiet() *slog.Logger { return slog.New(slog.DiscardHandler) }
 
 func TestHealthzAnswersWithTheHeadersOn(t *testing.T) {
-	response := ask(New(quiet(), time.Now).Healthz, http.MethodGet)
+	response := ask(New(roomy, quiet(), time.Now).Healthz, http.MethodGet)
 	if response.Code != http.StatusOK || strings.TrimSpace(response.Body.String()) != `{"status":"ok"}` {
 		t.Fatalf("%d %s", response.Code, response.Body)
 	}
@@ -46,7 +48,7 @@ func TestHealthzAnswersWithTheHeadersOn(t *testing.T) {
 }
 
 func TestOnlyReadingIsAllowed(t *testing.T) {
-	healthz := New(quiet(), time.Now).Healthz
+	healthz := New(roomy, quiet(), time.Now).Healthz
 	for method, status := range map[string]int{
 		http.MethodGet:    http.StatusOK,
 		http.MethodHead:   http.StatusOK,

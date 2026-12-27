@@ -10,16 +10,18 @@ import (
 type Kind string
 
 const (
-	KindMethod   Kind = "method_not_allowed"
-	KindInternal Kind = "internal"
+	KindMethod      Kind = "method_not_allowed"
+	KindRateLimited Kind = "rate_limited"
+	KindInternal    Kind = "internal"
 )
 
 var failures = map[Kind]struct {
 	status  int
 	message string
 }{
-	KindMethod:   {http.StatusMethodNotAllowed, "This address only answers GET."},
-	KindInternal: {http.StatusInternalServerError, "Something broke here, not there."},
+	KindMethod:      {http.StatusMethodNotAllowed, "This address only answers GET."},
+	KindRateLimited: {http.StatusTooManyRequests, "Too many requests. Wait a minute."},
+	KindInternal:    {http.StatusInternalServerError, "Something broke here, not there."},
 }
 
 type errorBody struct {

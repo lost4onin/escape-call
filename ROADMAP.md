@@ -1,7 +1,7 @@
 # Roadmap
 
 - [x] S0 baseline: licence, SECURITY.md, security headers, lint, tests, CI, local git hooks (not committed)
-- [ ] S0 baseline, Go half: config loader (`go vet`, staticcheck and `govulncheck` are in CI)
+- [x] S0 baseline, Go half: config loader; `go vet`, staticcheck and `govulncheck` in CI
 - [x] S1 Go module and small API, with the middleware chain and `/healthz`
 - [ ] S2 caller presets endpoint (name, label, ringtone)
 - [x] S3 setup screen: caller and delay
@@ -14,4 +14,4 @@
 
 ## Next up
 
-S2, then the config loader that closes S0.
+S2, then S8 and SZ.

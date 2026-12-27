@@ -30,4 +30,5 @@ On a phone, "Add to Home Screen" gives it an icon and hides the address bar.
 ## Deploy
 
 Import the repository in Vercel and keep the defaults. `vercel.json` publishes
-`public/` and sets the security headers. There are no environment variables.
+`public/` and sets the security headers. `.env.example`
+lists the one setting, which is optional.
