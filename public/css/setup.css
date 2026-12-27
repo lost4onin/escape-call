@@ -79,6 +79,15 @@
   padding-top: 0.5rem;
 }
 
+.usual button {
+  flex: 1 1 auto;
+  min-height: 3rem;
+  padding: 0.25rem 0.75rem;
+  background: var(--ink);
+  color: var(--enamel);
+  font-weight: 800;
+}
+
 .keys label {
   position: relative;
   flex: 1 1 5.5rem;

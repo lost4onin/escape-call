@@ -1,5 +1,6 @@
 import { createBuzzer } from "./adapters/buzzer.js";
 import { createMotion } from "./adapters/motion.js";
+import { createPresetsSource } from "./adapters/presets-source.js";
 import { createRinger } from "./adapters/ringer.js";
 import { createSettingsStore } from "./adapters/settings-store.js";
 import { createWakeLock } from "./adapters/wake-lock.js";
@@ -32,5 +33,6 @@ const setup = createSetupView(document.querySelector("#setup"), {
   onArm: (settings) => controller.dispatch({ type: "arm", ...settings }),
 });
 setup.fill(store.load());
-
 setInterval(controller.tick, 250);
+
+setup.offer(await createPresetsSource((...request) => fetch(...request)).load());

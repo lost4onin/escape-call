@@ -3,7 +3,7 @@
 - [x] S0 baseline: licence, SECURITY.md, security headers, lint, tests, CI, local git hooks (not committed)
 - [x] S0 baseline, Go half: config loader; `go vet`, staticcheck and `govulncheck` in CI
 - [x] S1 Go module and small API, with the middleware chain and `/healthz`
-- [ ] S2 caller presets endpoint (name, label, ringtone)
+- [x] S2 caller presets endpoint (name, label, ringtone)
 - [x] S3 setup screen: caller and delay
 - [x] S4 timer trigger with countdown and cancel
 - [x] S5 shake trigger with a fallback button
@@ -14,4 +14,4 @@
 
 ## Next up
 
-S2, then S8 and SZ.
+S8, then the final review.
