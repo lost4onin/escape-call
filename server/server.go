@@ -43,7 +43,7 @@ func New(config Config, store PresetStore, logger *slog.Logger, now func() time.
 	}
 }
 
-func healthz(w http.ResponseWriter, r *http.Request) {
+func healthz(w http.ResponseWriter, _ *http.Request) {
 	w.Header().Set("Cache-Control", "no-store")
-	respond(w, r, http.StatusOK, map[string]string{"status": "ok"})
+	respond(w, http.StatusOK, map[string]string{"status": "ok"})
 }

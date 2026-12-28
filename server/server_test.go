@@ -3,6 +3,7 @@ package server
 import (
 	"bytes"
 	"encoding/json"
+	"errors"
 	"log/slog"
 	"net/http"
 	"net/http/httptest"
@@ -92,4 +93,17 @@ func TestRequestsHaveADeadline(t *testing.T) {
 			t.Error("no deadline")
 		}
 	})), http.MethodGet)
+}
+
+type deadLine struct{ http.ResponseWriter }
+
+func (deadLine) Write([]byte) (int, error) { return 0, errors.New("nobody there") }
+
+func TestALostReplyIsLogged(t *testing.T) {
+	var log bytes.Buffer
+	handler := New(roomy, nil, slog.New(slog.NewJSONHandler(&log, nil)), time.Now).Healthz
+	handler.ServeHTTP(deadLine{httptest.NewRecorder()}, httptest.NewRequest(http.MethodGet, "/", nil))
+	if !strings.Contains(log.String(), "nobody there") {
+		t.Errorf("log: %s", &log)
+	}
 }

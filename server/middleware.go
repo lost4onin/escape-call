@@ -47,14 +47,24 @@ func withSecurityHeaders(next http.Handler) http.Handler {
 	})
 }
 
-type statusRecorder struct {
+// replyRecorder remembers how the reply went, for the log.
+type replyRecorder struct {
 	http.ResponseWriter
 	status int
+	lost   error
 }
 
-func (s *statusRecorder) WriteHeader(status int) {
-	s.status = status
-	s.ResponseWriter.WriteHeader(status)
+func (r *replyRecorder) WriteHeader(status int) {
+	r.status = status
+	r.ResponseWriter.WriteHeader(status)
+}
+
+func (r *replyRecorder) Write(data []byte) (int, error) {
+	n, err := r.ResponseWriter.Write(data)
+	if err != nil {
+		r.lost = err
+	}
+	return n, err
 }
 
 // withLog writes one line per request, without the address it came from.
@@ -62,7 +72,7 @@ func withLog(logger *slog.Logger, now func() time.Time) middleware {
 	return func(next http.Handler) http.Handler {
 		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 			started := now()
-			recorder := &statusRecorder{ResponseWriter: w, status: http.StatusOK}
+			recorder := &replyRecorder{ResponseWriter: w, status: http.StatusOK}
 			next.ServeHTTP(recorder, r)
 			logger.InfoContext(r.Context(), "request",
 				"request_id", requestID(r.Context()),
@@ -71,6 +81,10 @@ func withLog(logger *slog.Logger, now func() time.Time) middleware {
 				"status", recorder.status,
 				"took", now().Sub(started),
 			)
+			if recorder.lost != nil {
+				logger.WarnContext(r.Context(), "reply not delivered",
+					"request_id", requestID(r.Context()), "error", recorder.lost)
+			}
 		})
 	}
 }

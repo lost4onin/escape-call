@@ -77,6 +77,6 @@ func listPresets(store PresetStore, logger *slog.Logger) http.HandlerFunc {
 			return
 		}
 		w.Header().Set("Cache-Control", "public, max-age=3600")
-		respond(w, r, http.StatusOK, map[string][]Preset{"presets": presets})
+		respond(w, http.StatusOK, map[string][]Preset{"presets": presets})
 	}
 }

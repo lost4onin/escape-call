@@ -2,7 +2,6 @@ package server
 
 import (
 	"encoding/json"
-	"log/slog"
 	"net/http"
 )
 
@@ -39,13 +38,12 @@ func fail(w http.ResponseWriter, r *http.Request, kind Kind) {
 	body.Error.Kind = kind
 	body.Error.Message = failure.message
 	w.Header().Set("Cache-Control", "no-store")
-	respond(w, r, failure.status, body)
+	respond(w, failure.status, body)
 }
 
-func respond(w http.ResponseWriter, r *http.Request, status int, body any) {
+func respond(w http.ResponseWriter, status int, body any) {
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.WriteHeader(status)
-	if err := json.NewEncoder(w).Encode(body); err != nil {
-		slog.WarnContext(r.Context(), "reply not delivered", "request_id", requestID(r.Context()), "error", err)
-	}
+	// Only a lost connection can fail this, and withLog reports those.
+	_ = json.NewEncoder(w).Encode(body)
 }
