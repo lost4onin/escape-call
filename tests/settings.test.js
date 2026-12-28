@@ -1,21 +1,21 @@
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import { test } from "node:test";
-import { NAME_LIMIT, parseCaller, parseSettings } from "../public/js/core/settings.js";
+import { parseCaller, parseSettings } from "../public/js/core/settings.js";
+
+// The API's tests read the same file, so page and server cannot disagree about a name.
+const names = JSON.parse(
+  await readFile(new URL("../server/testdata/names.json", import.meta.url), "utf8"),
+);
 
 test("a caller's name is tidied, whatever the alphabet", () => {
-  for (const [typed, shown] of [
-    ["  Mum ", "Mum"],
-    ["Dr.   Ben\tSalah", "Dr. Ben Salah"],
-    ["أمي", "أمي"],
-    ["👩‍🍳 Chef", "👩‍🍳 Chef"],
-    ["x".repeat(NAME_LIMIT), "x".repeat(NAME_LIMIT)],
-  ]) {
-    assert.equal(parseCaller(typed), shown);
-  }
+  assert.equal(parseCaller("  Mum "), "Mum");
+  assert.equal(parseCaller("Dr.   Ben\tSalah"), "Dr. Ben Salah");
+  for (const name of names.accepted) assert.equal(parseCaller(name), name);
 });
 
 test("a name nobody could be called by is refused", () => {
-  for (const typed of ["", "   ", "x".repeat(NAME_LIMIT + 1), "Mum\u0000", "\u202Emum", 7, null]) {
+  for (const typed of [...names.refused, 7, null]) {
     assert.equal(parseCaller(typed), null, JSON.stringify(typed));
   }
 });

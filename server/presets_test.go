@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"errors"
 	"net/http"
+	"os"
 	"strings"
 	"testing"
 	"time"
@@ -60,6 +61,28 @@ func TestUnusablePresetsAreRefused(t *testing.T) {
 	} {
 		if _, err := parsePresets([]byte("[" + good + "," + bad + "]")); err == nil {
 			t.Errorf("%s was accepted", bad)
+		}
+	}
+}
+
+// The page's tests read the same file, so page and server cannot disagree about a name.
+func TestNamesFollowThePagesRule(t *testing.T) {
+	data, err := os.ReadFile("testdata/names.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var names struct{ Accepted, Refused []string }
+	if err := json.Unmarshal(data, &names); err != nil {
+		t.Fatal(err)
+	}
+	for _, name := range names.Accepted {
+		if !presentable(name) {
+			t.Errorf("%q was refused", name)
+		}
+	}
+	for _, name := range names.Refused {
+		if presentable(name) {
+			t.Errorf("%q was accepted", name)
 		}
 	}
 }
