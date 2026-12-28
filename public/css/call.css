@@ -115,6 +115,46 @@
   }
 }
 
+/* A phone on its side: the same three parts, side by side. */
+@media (max-height: 30rem) and (orientation: landscape) {
+  main:has(.call:not([hidden])) {
+    max-width: none;
+  }
+
+  .call {
+    flex-direction: row;
+    align-items: center;
+    gap: 3rem;
+    padding: 1rem 2rem;
+  }
+
+  .who,
+  .answers {
+    flex: 1;
+  }
+
+  .who h1 {
+    font-size: 2rem;
+  }
+
+  .portrait {
+    width: 6rem;
+    height: 6rem;
+    margin: 0;
+    font-size: 2.5rem;
+  }
+
+  .answers {
+    gap: 1rem;
+  }
+
+  .answer svg {
+    width: 4.5rem;
+    height: 4.5rem;
+    padding: 1.125rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .pulsing::before,
   .pulsing::after {

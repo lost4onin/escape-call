@@ -32,3 +32,24 @@ test("the longest name still leaves room for the buttons", async ({ page }) => {
   const wide = await page.evaluate(() => document.documentElement.scrollWidth);
   expect(wide).toBe(360);
 });
+
+test("the call fits a phone on its side", async ({ page }) => {
+  await page.setViewportSize({ width: 640, height: 360 });
+  await page.goto("/");
+  await page.getByRole("button", { name: "The neighbour" }).click();
+  await page.getByRole("radio", { name: "When I shake the phone" }).check();
+  await page.getByRole("button", { name: "Arm the call" }).click();
+  await page.getByRole("button", { name: "Ring now" }).click();
+  const boxes = [];
+  for (const part of [".who h1", ".portrait", ".answers"]) {
+    boxes.push(await page.locator(`[data-phase="ringing"] ${part}`).boundingBox());
+  }
+  const [name, portrait, answers] = boxes;
+  expect(name.x + name.width).toBeLessThan(portrait.x);
+  expect(portrait.x + portrait.width).toBeLessThan(answers.x);
+  const overflow = await page.evaluate(() => {
+    const { scrollHeight, clientHeight, scrollWidth, clientWidth } = document.documentElement;
+    return [scrollHeight - clientHeight, scrollWidth - clientWidth];
+  });
+  expect(overflow).toEqual([0, 0]);
+});
