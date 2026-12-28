@@ -9,9 +9,9 @@
 - [x] S5 shake trigger with a fallback button
 - [x] S6 call screen: ringing, vibration, audio, accept timer
 - [x] S7 manifest for the home screen
-- [ ] S8 README and deploy notes
+- [x] S8 README and deploy notes
 - [ ] SZ final review and fixes
 
 ## Next up
 
-S8, then the final review.
+The final review.

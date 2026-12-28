@@ -27,8 +27,20 @@ On a phone, "Add to Home Screen" gives it an icon and hides the address bar.
 - Ring over the silent switch or a volume of zero.
 - Feel a shake without permission. Some browsers ask first; if refused, use the button.
 
+## How it is built
+
+- `public/` is the page: plain modules, no build step. The caller's name never leaves it.
+- `api/` holds one Go function per address, `server/` what they do: `/api/presets`
+  lists the usual callers, `/healthz` says whether anyone is home.
+- `cmd/local` serves both on your machine, with the headers from `vercel.json`.
+
+To change the usual callers, edit `server/presets.json`.
+
 ## Deploy
 
 Import the repository in Vercel and keep the defaults. `vercel.json` publishes
-`public/` and sets the security headers. `.env.example`
-lists the one setting, which is optional.
+`public/`, builds `api/` and sets the security headers. `RATE_LIMIT_PER_MINUTE` is the
+only setting, and optional (see `.env.example`). The limit is held in memory by each
+running function, so it is best effort.
+
+To check a deployment, open `/healthz`: it answers `{"status":"ok"}`.
