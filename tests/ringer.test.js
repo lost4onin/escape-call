@@ -10,6 +10,9 @@ function fakeAudio(log, resume = async () => {}) {
       log.push("open");
     }
     resume = resume;
+    async suspend() {
+      log.push("rest");
+    }
     createBuffer(channels, length) {
       return { length, copyToChannel: (samples) => assert.equal(samples.length, length) };
     }
@@ -28,11 +31,11 @@ function fakeAudio(log, resume = async () => {}) {
 const live = (ringer, ...phases) =>
   phases.forEach((phase) => ringer.enter({ phase, ringtone: "bell" }));
 
-test("sound is opened once, when armed, and loops only while ringing", () => {
+test("sound is opened once, when armed, loops only while ringing and rests when idle", () => {
   const log = [];
   const ringer = createRinger(fakeAudio(log));
   live(ringer, "armed", "idle", "armed", "ringing", "connected", "idle");
-  assert.deepEqual(log, ["open", "loop", "stop"]);
+  assert.deepEqual(log, ["open", "rest", "loop", "stop", "rest"]);
 });
 
 test("a browser that refuses or lacks sound does not break the call", async () => {

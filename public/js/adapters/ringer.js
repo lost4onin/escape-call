@@ -27,6 +27,7 @@ export function createRinger(AudioContext) {
       if (call.phase === "armed") audio ??= new AudioContext();
       // A refusal to resume leaves a silent call, which still looks like one.
       if (call.phase === "armed" || call.phase === "ringing") audio.resume().catch(() => {});
+      if (call.phase === "idle") audio?.suspend().catch(() => {});
       if (call.phase === "ringing") start(call.ringtone);
     },
   };
