@@ -10,8 +10,8 @@
 - [x] S6 call screen: ringing, vibration, audio, accept timer
 - [x] S7 manifest for the home screen
 - [x] S8 README and deploy notes
-- [ ] SZ final review and fixes
+- [x] SZ final review and fixes
 
 ## Next up
 
-The final review.
+Nothing. The way out is clearly marked.
