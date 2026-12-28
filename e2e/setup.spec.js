@@ -18,3 +18,13 @@ test("every control is big enough for a thumb", async ({ page }) => {
     expect(Math.min(width, height)).toBeGreaterThanOrEqual(44);
   }
 });
+
+test("a cleared name is forgotten, a delay without a name is not", async ({ page }) => {
+  await page.goto("/");
+  await page.getByLabel("Who is calling").fill("Secret Person");
+  await page.getByLabel("Who is calling").fill("");
+  await page.getByRole("radio", { name: "5 min" }).check();
+  await page.reload();
+  await expect(page.getByLabel("Who is calling")).toHaveValue("");
+  await expect(page.getByRole("radio", { name: "5 min" })).toBeChecked();
+});

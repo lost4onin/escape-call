@@ -1,8 +1,8 @@
 import { parseCaller, parseSettings } from "../core/settings.js";
 
 /**
- * The form on the plate. Calls `onChange` with settings each time they are fit
- * to keep, and `onArm` with them when the button is pressed.
+ * The form on the plate. Calls `onChange` with the settings after every
+ * change, and `onArm` with them when the button is pressed.
  */
 export function createSetupView(form, { onChange, onArm }) {
   const { caller, trigger, ringtone } = form.elements;
@@ -22,7 +22,8 @@ export function createSetupView(form, { onChange, onArm }) {
   }
 
   form.addEventListener("input", () => {
-    if (check()) onChange(read());
+    check();
+    onChange(read());
   });
   form.addEventListener("submit", (event) => {
     event.preventDefault();
