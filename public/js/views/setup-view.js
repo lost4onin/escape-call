@@ -7,7 +7,6 @@ import { parseCaller, parseSettings } from "../core/settings.js";
 export function createSetupView(form, { onChange, onArm }) {
   const { caller, trigger, ringtone } = form.elements;
   const usual = form.querySelector("#usual");
-  const usualNote = form.querySelector("#usual-note");
 
   const read = () =>
     parseSettings({
@@ -52,9 +51,8 @@ export function createSetupView(form, { onChange, onArm }) {
   return {
     fill,
     offer(presets) {
-      usual.replaceChildren(...presets.map(presetButton));
-      if (presets.length === 0)
-        usualNote.textContent = "The usual callers did not load. Type a name.";
+      if (presets.length > 0) usual.replaceChildren(...presets.map(presetButton));
+      else usual.firstElementChild.textContent = "The usual callers did not load. Type a name.";
     },
   };
 }

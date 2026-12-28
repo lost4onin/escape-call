@@ -79,12 +79,20 @@
   padding-top: 0.5rem;
 }
 
+/* Two rows are kept free, so a late list never moves the keys under a thumb. */
+.usual {
+  align-content: flex-start;
+  min-height: 7rem;
+}
+
+/* These fill the form in rather than hold a choice, so they must not look chosen. */
 .usual button {
   flex: 1 1 auto;
   min-height: 3rem;
   padding: 0.25rem 0.75rem;
-  background: var(--ink);
-  color: var(--enamel);
+  border: 2px solid var(--exit);
+  background: transparent;
+  color: var(--exit);
   font-weight: 800;
 }
 

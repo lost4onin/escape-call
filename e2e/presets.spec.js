@@ -20,3 +20,19 @@ test("without the list the page says so and still takes a name", async ({ page }
   await page.getByRole("button", { name: "Arm the call" }).click();
   await expect(page.getByRole("timer")).toBeVisible();
 });
+
+test("a late list does not move the form under a thumb", async ({ page }) => {
+  let deliver;
+  const late = new Promise((resolve) => (deliver = resolve));
+  await page.route("/api/presets", async (route) => {
+    await late;
+    await route.continue();
+  });
+  await page.goto("/");
+  await page.evaluate(() => document.fonts.ready);
+  const key = page.getByText("30 s", { exact: true });
+  const before = await key.boundingBox();
+  deliver();
+  await expect(page.getByRole("button", { name: "The boss" })).toBeVisible();
+  expect(await key.boundingBox()).toEqual(before);
+});
